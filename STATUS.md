@@ -1,6 +1,6 @@
 # EBAIF — status
 
-_Last verified: 2026-12-27_
+_Last verified: 2026-12-28 (pushed to main)_
 
 **State: LIBRARY GREEN / WORK PARKED.** The framework's local test suite passes. The
 outcome-fitness + game-bridge changes from the December 18 IronHaven evolution work were
@@ -10,12 +10,16 @@ cannot be lost. That bridge is parked and not authorised for release (see `../do
 
 ## Git
 
-- Branch: `wip/outcome-fitness-2026-12-27` (created from `main` @ `b884072`).
+- `main` is now **`fbee6db`**, pushed to `origin/main` on 2026-12-28 (after the user's "push all
+  to main"). The repo had been archived/read-only; it was unarchived as the owner to accept the push.
+  Both local and remote `main` are at that commit; the old `wip/outcome-fitness-2026-12-27` branch
+  exists at the same tip.
 - Commit: the Dec 18 source/test changes were committed as a WIP: `agent.py`,
   `behavior_genome/evaluator.py`, three updated test files, new `consensus/protocol.py`,
   `consensus/reputation.py`, `outcome_fitness.py`, and two new outcome-fitness tests.
   The commit also includes the regenerated tracked `.pyc` files and a new root `conftest.py`.
-- `main` is untouched at `b884072` (original upstream merge). No push was done.
+- History: `b884072` (original upstream merge) → WIP `8d31fc8` → docs `2ab9197` → deploy `d6b7b31`
+  → doc fix `fbee6db`.
 
 ## Verified 2026-12-27
 
@@ -49,4 +53,3 @@ a fresh review.
 ## Deployable package (2026-12-27)
 
 - Built `dist/ebaif-0.1.0-py3-none-any.whl` (79 KB) with `python -m pip wheel . --no-deps --no-build-isolation -w dist`; installed into a temp target and imported `ebaif.behavior_genome.genome.BehaviorGenome` OK. Tests still 18/18. Do not run from an old wheel — rebuild after source changes.
-
