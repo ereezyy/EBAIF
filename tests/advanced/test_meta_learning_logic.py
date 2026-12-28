@@ -1,16 +1,3 @@
-import sys
-from unittest.mock import MagicMock
-
-# Mock dependencies that might be imported at top-level in ebaif
-sys.modules['torch'] = MagicMock()
-sys.modules['torch.nn'] = MagicMock()
-sys.modules['torch.optim'] = MagicMock()
-sys.modules['numpy'] = MagicMock()
-sys.modules['ebaif.consensus.protocol'] = MagicMock()
-sys.modules['ebaif.consensus.reputation'] = MagicMock()
-sys.modules['src.ebaif.consensus.protocol'] = MagicMock()
-sys.modules['src.ebaif.consensus.reputation'] = MagicMock()
-
 import unittest
 import asyncio
 from src.ebaif.advanced.meta_learning import MetaLearningEngine, MetaModel, MetaLearningConfig

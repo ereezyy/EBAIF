@@ -1,14 +1,3 @@
-import sys
-from unittest.mock import MagicMock
-
-# Mock missing modules before importing src
-sys.modules['src.ebaif.consensus.protocol'] = MagicMock()
-sys.modules['src.ebaif.consensus.reputation'] = MagicMock()
-
-# Also need to mock the classes inside the mocked modules
-sys.modules['src.ebaif.consensus.protocol'].ConsensusProtocol = MagicMock()
-sys.modules['src.ebaif.consensus.reputation'].ReputationSystem = MagicMock()
-
 import unittest
 import torch
 import torch.nn as nn

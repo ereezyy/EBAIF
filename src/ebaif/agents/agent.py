@@ -56,6 +56,7 @@ class AgentConfig:
     self_evolution_enabled: bool = True
     max_genome_age: int = 1000  # Max steps before forced evolution
     role_adaptation_enabled: bool = True
+    game_role: str = "civilian"  # IronHaven NPC role for outcome-based fitness
 
 class Experience:
     """Represents an agent's experience for learning."""
@@ -112,6 +113,7 @@ class EmergentAgent:
         self.memory = {}
         self.fitness_history = deque(maxlen=config.fitness_window_size)
         self.current_fitness = 0.0
+        self.encounter_outcomes = []  # measurable outcomes from gameplay (Phase 2)
         
         # Social learning
         self.peer_agents: Dict[str, 'EmergentAgent'] = {}
@@ -403,24 +405,37 @@ class EmergentAgent:
         return False
         
     async def _evaluate_genome_fitness(self, genome: BehaviorGenome) -> float:
-        """Evaluate the fitness of a genome (simplified simulation)."""
-        # In a real implementation, this would run the genome in a test environment
-        # For now, we'll use a simplified heuristic based on genome parameters
-        
-        behavior_params = genome.get_behavior_parameters()
-        
-        # Calculate fitness based on balance of parameters
-        exploration = behavior_params.get('exploration_rate', 0.5)
-        cooperation = behavior_params.get('cooperation_tendency', 0.5)
-        adaptation = behavior_params.get('adaptation_speed', 0.5)
-        
-        # Reward balanced behaviors
-        balance_score = 1.0 - np.std([exploration, cooperation, adaptation])
-        
-        # Add some randomness to simulate environment interaction
-        noise = np.random.normal(0, 0.1)
-        
-        return balance_score + noise
+        """Evaluate fitness from measurable encounter outcomes (Phase 2).
+
+        Replaces the simulated parameter-balance + noise heuristic. Returns a
+        neutral 0.0 until the agent has recorded encounter outcomes, so
+        evolution is driven by real gameplay results, never fabricated ones.
+        """
+        from ..outcome_fitness import (
+            GameplayFitnessEvaluator,
+            AgentRole as GameRole,
+            EncounterOutcome,
+        )
+
+        if not self.encounter_outcomes:
+            return 0.0
+
+        evaluator = GameplayFitnessEvaluator()
+        role = GameRole(self.config.game_role)
+        scores = []
+        for raw in self.encounter_outcomes[-10:]:
+            if isinstance(raw, dict):
+                data = dict(raw)
+                data.pop("role", None)
+                data.pop("measured_reward", None)
+                raw = EncounterOutcome(**data)
+            if isinstance(raw, EncounterOutcome):
+                scores.append(evaluator.evaluate(role, raw))
+        return sum(scores) / len(scores) if scores else 0.0
+
+    def record_encounter_outcome(self, outcome) -> None:
+        """Record a measurable encounter outcome from gameplay telemetry."""
+        self.encounter_outcomes.append(outcome)
         
     async def _adopt_genome(self, new_genome: BehaviorGenome):
         """Adopt a new behavior genome."""

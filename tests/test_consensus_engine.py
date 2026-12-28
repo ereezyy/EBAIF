@@ -1,30 +1,14 @@
 import sys
 import os
 import unittest
-import time
 from unittest.mock import MagicMock, patch, AsyncMock
 
 # Add src to sys.path
 sys.path.append(os.path.join(os.getcwd(), 'src'))
 
-# Mock missing dependencies
-sys.modules['torch'] = MagicMock()
-sys.modules['torch.nn'] = MagicMock()
-sys.modules['torch.optim'] = MagicMock()
-sys.modules['numpy'] = MagicMock()
-sys.modules['ebaif.consensus.protocol'] = MagicMock()
-sys.modules['ebaif.consensus.reputation'] = MagicMock()
-
-# Import the class to test
-try:
-    from ebaif.consensus.engine import ConsensusEngine, BehaviorProposal, ConsensusState
-except ImportError:
-    # If import fails, we mock behavior_genome too
-    sys.modules['ebaif.behavior_genome'] = MagicMock()
-    from ebaif.consensus.engine import ConsensusEngine, BehaviorProposal, ConsensusState
-
-# Fix numpy mock to return float for mean
-sys.modules['numpy'].mean.return_value = 0.5
+# torch/numpy are installed and consensus.protocol/reputation now exist, so no
+# sys.modules mocking (which previously leaked MagicMocks into later tests).
+from ebaif.consensus.engine import ConsensusEngine, BehaviorProposal, ConsensusState
 
 class TestConsensusEngine(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
