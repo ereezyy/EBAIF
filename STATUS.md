@@ -45,3 +45,8 @@ a fresh review.
 - Parked: playable in-game IronHaven↔EBAIF demo, dashboard UI, Postgres migration — see
   `../docs/implementation-checklist.md` and `../integration/STATUS.md`.
 - Decide whether the WIP branch should be merged, rebased, or discarded.
+
+## Deployable package (2026-12-27)
+
+- Built dist/ebaif-0.1.0-py3-none-any.whl (79 KB) with python -m pip wheel . --no-deps --no-build-isolation -w dist; installed into a temp target and imported baif.behavior_genome.genome.BehaviorGenome OK. Tests still 18/18. Do not run from an old wheel — rebuild after source changes.
+
