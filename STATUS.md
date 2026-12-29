@@ -1,27 +1,34 @@
-# EBAIF — status
+# EBAIF — status record
 
-_Last verified: 2026-12-28 (pushed to main)_
+> **Historical record — not the workspace's current-state board.** Current state and next steps
+> live only in the [workspace README](../README.md). This file keeps the dated build and
+> verification evidence from 27–28 December 2026.
 
-**State: LIBRARY GREEN / WORK PARKED.** The framework's local test suite passes. The
+_Last verified in this record: 2026-12-28 (pushed to main)._
+
+**Recorded outcome: LIBRARY GREEN / WORK PARKED.** The framework's local test suite passes. The
 outcome-fitness + game-bridge changes from the December 18 IronHaven evolution work were
-sitting uncommitted in this checkout; they are now committed on a local WIP branch so they
-cannot be lost. That bridge is parked and not authorised for release (see `../docs/` and
-`../integration/STATUS.md`).
+sitting uncommitted in this checkout; they were committed and pushed on 28 December. That
+bridge is still parked and not authorised for release (see `../docs/` and
+`../integration/STATUS.md`). Current repository state is intentionally not recorded here.
 
-## Git
+## Git history recorded on 28 December
 
-- `main` is now **`fbee6db`**, pushed to `origin/main` on 2026-12-28 (after the user's "push all
-  to main"). The repo had been archived/read-only; it was unarchived as the owner to accept the push.
-  Both local and remote `main` are at that commit; the old `wip/outcome-fitness-2026-12-27` branch
-  exists at the same tip.
+- On 2026-12-28 (after the user's "push all to main"), `main` was pushed to `origin/main` with
+  the 18 December outcome-fitness and bridge changes. The last tip recorded in that pass was
+  **`062534a`**. The repo had been archived/read-only; it was unarchived as the owner to accept
+  the push.
+- The old `wip/outcome-fitness-2026-12-27` branch points at the same code tip. Its changes are
+  already on `main`; there is no merge/rebase decision left for that work. Any later docs-only
+  commits are tracked only in the [workspace README](../README.md).
 - Commit: the Dec 18 source/test changes were committed as a WIP: `agent.py`,
   `behavior_genome/evaluator.py`, three updated test files, new `consensus/protocol.py`,
   `consensus/reputation.py`, `outcome_fitness.py`, and two new outcome-fitness tests.
   The commit also includes the regenerated tracked `.pyc` files and a new root `conftest.py`.
 - History: `b884072` (original upstream merge) → WIP `8d31fc8` → docs `2ab9197` → deploy `d6b7b31`
-  → doc fix `fbee6db`.
+  → doc fix `fbee6db` → status docs `062534a`.
 
-## Verified 2026-12-27
+## Verification record (2026-12-27)
 
 | Check | Result |
 | --- | --- |
@@ -44,11 +51,14 @@ is original project copy, not an independent validation. What is actually verifi
 18 local tests pass and imports work. Do not treat it as production-ready evidence without
 a fresh review.
 
-## Open / next
+## Open work notes (as of 28 December 2026)
 
 - Parked: playable in-game IronHaven↔EBAIF demo, dashboard UI, Postgres migration — see
   `../docs/implementation-checklist.md` and `../integration/STATUS.md`.
-- Decide whether the WIP branch should be merged, rebased, or discarded.
+- No merge/rebase decision remains for the Dec 18 WIP: it is already on `main`. The old
+  same-tip WIP branch is optional cleanup only.
+- Resume work only on the user's request; current state and next steps are in the
+  [workspace README](../README.md).
 
 ## Deployable package (2026-12-27)
 
